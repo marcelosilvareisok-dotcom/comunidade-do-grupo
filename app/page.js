@@ -5,6 +5,18 @@ import { CATEGORIES, categoryName } from '@/lib/categories';
 
 const WHATSAPP_URL = process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL || '';
 
+const SHARE_MESSAGE =
+  'Pessoal, criei nossa comunidade num site pra nada se perder nas mensagens 🙏 ' +
+  'É um fórum com categorias (geral, prompts, skills em ZIP pra baixar, ideias, ' +
+  'projetos, dúvidas e feedback), membros com usuário e senha, tópicos e respostas. ' +
+  'O grupo aqui continua nosso ponto seguro. Se vocês têm interesse, entrem aqui e ' +
+  'vamos desenvolvendo juntos: ';
+
+function shareOnWhatsApp() {
+  const text = SHARE_MESSAGE + window.location.origin;
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+}
+
 function dataFmt(iso) {
   return new Date(iso).toLocaleDateString('pt-BR', {
     day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit',
@@ -94,6 +106,9 @@ export default function Home() {
               💬 Grupo no WhatsApp
             </a>
           )}
+          <button className="whats" onClick={shareOnWhatsApp}>
+            📲 Compartilhar no WhatsApp
+          </button>
           <span className="espaco" />
           {user ? (
             <>

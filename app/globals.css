@@ -36,8 +36,8 @@ button.secundario { background: #fff; color: var(--text); border: 1px solid var(
 button.secundario:hover { background: var(--soft); }
 button.perigo { background: #dc2626; }
 button:disabled { opacity: .55; cursor: wait; }
-a.whats { background: var(--whats); color: #062e16; }
-a.whats:hover { background: #1eb85a; }
+a.whats, button.whats { background: var(--whats); color: #062e16; }
+a.whats:hover, button.whats:hover { background: #1eb85a; }
 input, textarea, select {
   font: inherit; width: 100%; padding: 11px 12px; border: 1px solid var(--border);
   border-radius: 10px; background: #fff; margin: 4px 0 12px;
